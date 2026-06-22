@@ -2,7 +2,7 @@ import { personal } from '../../data/personal';
 import Container from './Container';
 import SocialLinks from '../ui/SocialLinks';
 
-const Footer = () => (
+const Footer = ({ addToast }) => (
   <footer className="footer">
     <Container>
       <div className="footer-content">
@@ -15,7 +15,7 @@ const Footer = () => (
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
         </div>
-        <SocialLinks className="footer-socials" />
+        <SocialLinks className="footer-socials" addToast={addToast} />
       </div>
       <p className="footer-note">Built with passion for development and continuous learning</p>
     </Container>

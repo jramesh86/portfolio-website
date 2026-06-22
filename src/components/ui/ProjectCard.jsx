@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import Button from './Button';
 
-const ProjectCard = ({ project, index }) => (
+const ProjectCard = ({ project, index, addToast }) => (
   <motion.article
     className={`project-card ${index % 2 === 1 ? 'project-two' : ''}`}
     initial={{ opacity: 0, y: 35 }}
@@ -40,7 +40,17 @@ const ProjectCard = ({ project, index }) => (
         <Button href={project.github} variant="primary" size="small">
           View Code
         </Button>
-        <Button href={project.demo} variant="secondary" size="small">
+        <Button
+          href={project.demo}
+          variant="secondary"
+          size="small"
+          onClick={(e) => {
+            if (!project.demo || project.demo === '#') {
+              e.preventDefault();
+              addToast('Live demo is not available yet. You can view the source code on GitHub.', 'info');
+            }
+          }}
+        >
           Live Demo
         </Button>
       </div>

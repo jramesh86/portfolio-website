@@ -4,7 +4,7 @@ import { navLinks } from '../../data/navLinks';
 import { personal } from '../../data/personal';
 import Container from './Container';
 
-const Navbar = () => {
+const Navbar = ({ addToast, scrolled }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -33,8 +33,15 @@ const Navbar = () => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleResumeClick = (e) => {
+    if (!personal.resumeLink) {
+      e.preventDefault();
+      addToast('Resume file is currently unavailable. Please check back soon or contact me directly.', 'info');
+    }
+  };
+
   return (
-    <header className="navbar">
+    <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
       <Container className="nav-wrap">
         <button className="nav-logo" onClick={() => handleNavClick('home')} aria-label="Go to home">
           <span>JR</span>
@@ -58,7 +65,7 @@ const Navbar = () => {
               {item.label}
             </button>
           ))}
-          <a href={personal.resumeLink} className="nav-cta" target="_blank" rel="noreferrer">
+          <a href={personal.resumeLink} className="nav-cta" target="_blank" rel="noreferrer" onClick={handleResumeClick}>
             Resume
           </a>
         </nav>

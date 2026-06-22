@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 22 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -10,22 +10,13 @@ const fadeIn = {
   visible: { opacity: 1 },
 };
 
-const staggerContainer = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
-};
-
 const MotionWrapper = ({
   children,
   fadeUp: useFadeUp = false,
   fadeIn: useFadeIn = false,
-  stagger = false,
   className = '',
   delay = 0,
+  duration = 0.5,
   once = true,
 }) => {
   const variants = useFadeUp ? fadeUp : useFadeIn ? fadeIn : undefined;
@@ -35,9 +26,9 @@ const MotionWrapper = ({
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once, amount: 0.2 }}
-      variants={stagger ? staggerContainer : variants}
-      transition={{ duration: 0.5, delay }}
+      viewport={{ once, amount: 0.18 }}
+      variants={variants}
+      transition={{ duration, delay }}
     >
       {children}
     </motion.div>

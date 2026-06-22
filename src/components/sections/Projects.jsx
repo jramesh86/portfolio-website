@@ -3,7 +3,7 @@ import Container from '../layout/Container';
 import SectionHeading from '../layout/SectionHeading';
 import ProjectCard from '../ui/ProjectCard';
 
-const Projects = () => (
+const Projects = ({ addToast }) => (
   <section id="projects" className="section projects-section">
     <Container>
       <SectionHeading
@@ -13,7 +13,7 @@ const Projects = () => (
       />
       <div className="projects-list">
         {projects.map((project, index) => (
-          <ProjectCard key={project.title} project={project} index={index} />
+          <ProjectCard key={project.title} project={project} index={index} addToast={addToast} />
         ))}
       </div>
     </Container>

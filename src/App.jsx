@@ -8,34 +8,55 @@ import About from './components/sections/About';
 import Education from './components/sections/Education';
 import Skills from './components/sections/Skills';
 import Services from './components/sections/Services';
+import Achievements from './components/sections/Achievements';
 import Projects from './components/sections/Projects';
 import Contact from './components/sections/Contact';
+import Toast from './components/ui/Toast';
 
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [toasts, setToasts] = useState([]);
 
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 500);
+      setScrolled(window.scrollY > 12);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const addToast = (message, type = 'info') => {
+    const id = Date.now() + Math.random();
+    setToasts((prev) => [...prev, { id, message, type }]);
+
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((toast) => toast.id !== id));
+    }, 3500);
+  };
+
+  const removeToast = (id) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+  };
+
   return (
     <div className="portfolio-app">
-      <Navbar />
+      <Navbar addToast={addToast} scrolled={scrolled} />
       <main>
-        <Hero />
+        <Hero addToast={addToast} />
         <About />
         <Education />
         <Skills />
         <Services />
-        <Projects />
-        <Contact />
+        <Achievements />
+        <Projects addToast={addToast} />
+        <Contact addToast={addToast} />
       </main>
-      <Footer />
+      <Footer addToast={addToast} />
+      <Toast toasts={toasts} removeToast={removeToast} />
 
       {showScrollTop && (
         <button

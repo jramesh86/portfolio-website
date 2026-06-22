@@ -11,7 +11,10 @@ const Skills = () => (
         {skills.map((group, index) => (
           <MotionWrapper key={group.category} fadeUp delay={index * 0.06}>
             <div className="skill-category">
-              <h3>{group.category}</h3>
+              <div className="skill-category-top">
+                <h3>{group.category}</h3>
+                <span>{group.level || 'Advanced'}</span>
+              </div>
               <div className="skill-pills">
                 {group.items.map((skill) => (
                   <span key={skill}>{skill}</span>

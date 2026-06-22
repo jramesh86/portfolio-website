@@ -7,12 +7,19 @@ const About = () => (
   <section id="about" className="section about-section">
     <Container>
       <div className="about-grid">
-        <SectionHeading eyebrow="About Me" title="Focused on building strong software skills." />
+        <MotionWrapper fadeUp delay={0.05}>
+          <SectionHeading eyebrow="About Me" title="Focused on building strong software skills." />
+        </MotionWrapper>
         <MotionWrapper fadeUp delay={0.1}>
           <div className="about-content">
             {personal.aboutParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            <div className="about-focus-list">
+              {personal.focusAreas.map((area) => (
+                <span key={area}>{area}</span>
+              ))}
+            </div>
           </div>
         </MotionWrapper>
       </div>
